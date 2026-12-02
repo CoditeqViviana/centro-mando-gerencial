@@ -332,7 +332,7 @@
   #guide ol li:last-child{margin-bottom:0}
   .callout{margin-top:16px; background:#f3eefb; border:1px solid #e2d5f5; border-radius:10px; padding:12px 14px; font-size:13.5px}
   .callout b{color:#6f4ca6}
-</style><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script><script src="chrome-extension://hmdmhilocobgohohpdpolmibjklfgkbi/pageScript.js"></script></head>
+</style></head>
 <body class="" style="">
 
   <div class="topbar">
@@ -673,6 +673,8 @@
   // ----- publish (bake data into a new HTML file) -----
   el("publishBtn").addEventListener("click", function(){
     var clone=document.documentElement.cloneNode(true);
+    // quitar scripts que inyectan extensiones del navegador
+    Array.prototype.forEach.call(clone.querySelectorAll('script[src^="chrome-extension://"]'), function(s){ s.parentNode.removeChild(s); });
     // bump version + write current data
     var newSeed={ version:Date.now(), areas:areas };
     var sd=clone.querySelector("#seed-data"); if(sd) sd.textContent="\n"+JSON.stringify(newSeed,null,2)+"\n";
